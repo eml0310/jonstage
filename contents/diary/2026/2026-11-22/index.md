@@ -23,6 +23,6 @@ SNSや当日のパンフレットをお楽しみに！
 
 予約ページやアクセス方法なども載っているため、ぜひ閲覧とご予約をお待ちしております。
 
-https://yoroweb.com/performances/2026/encadrementstar/
+[2026年度卒業公演「アンカードルモンスター」特設サイト](https://yoroweb.com/performances/2026/encadrementstar/)
 
 ![image0.jpeg](./20261121200043-1.avif)
