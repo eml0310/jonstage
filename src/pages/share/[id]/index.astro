@@ -1,12 +1,24 @@
 ---
-import {render} from 'astro:content';
+import {getCollection, render} from 'astro:content';
 import type {InferGetStaticPropsType} from 'astro';
 import Favicon from '../../../components/head/Favicon.astro';
-import {getShares, sharedFiles} from '../../../lib/share';
-import Matomo from "../../../components/head/Matomo.astro";
+import Matomo from '../../../components/head/Matomo.astro';
+const shareAssets = import.meta.glob<string>(
+    ['../../../../contents/share/**/*', '!../../../../contents/share/**/*.md'],
+    {eager: true, query: '?url', import: 'default'},
+);
+const imageExtensions = new Set(['.avif', '.gif', '.jpeg', '.jpg', '.png', '.webp']);
 
 export async function getStaticPaths() {
-    return (await getShares()).map((entry) => ({
+    const entries = await getCollection('share');
+    const ids = new Set<string>();
+    for (const entry of entries) {
+        if (ids.has(entry.data.shareId)) {
+            throw new Error(`共有IDが重複しています: ${entry.filePath}`);
+        }
+        ids.add(entry.data.shareId);
+    }
+    return entries.map((entry) => ({
         params: {id: entry.data.shareId},
         props: {entry},
     }));
@@ -15,7 +27,20 @@ export async function getStaticPaths() {
 type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 const {entry} = Astro.props;
 const {Content} = await render(entry);
-const files = sharedFiles(entry);
+const shareDirectory = entry.filePath?.replaceAll('\\', '/').match(/(?:^|\/)contents\/share\/(.+)\/index\.md$/)?.[1];
+if (!shareDirectory) throw new Error(`共有ページの Markdown が見つかりません: ${entry.id}`);
+const names = new Set<string>();
+const files = entry.data.files.map((file) => {
+    if (names.has(file.file) || file.file === 'index.md') {
+        throw new Error(`配布ファイルの指定を確認してください: ${entry.filePath} (${file.file})`);
+    }
+    names.add(file.file);
+    const url = shareAssets[`../../../../contents/share/${shareDirectory}/${file.file}`];
+    if (!url) throw new Error(`配布ファイルが見つかりません: ${entry.filePath} (${file.file})`);
+    const extension = file.file.slice(file.file.lastIndexOf('.')).toLowerCase();
+    const image = imageExtensions.has(extension);
+    return {...file, url, image, inline: image || extension === '.pdf'};
+});
 const photos = files.filter((file) => file.image);
 const documents = files.filter((file) => !file.image);
 ---
@@ -62,7 +87,7 @@ const documents = files.filter((file) => !file.image);
     {documents.length > 0 && (
         <ul class="documents" aria-label="配布ファイル">
             {documents.map((file) => (
-                <li><a href={file.url} download={file.inlineType ? undefined : file.file}>
+                <li><a href={file.url} download={file.inline ? undefined : file.file}>
                     {file.label} <small>（{file.file}）</small>
                 </a></li>
             ))}
