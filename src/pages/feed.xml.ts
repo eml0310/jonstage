@@ -2,6 +2,8 @@ import rss from '@astrojs/rss';
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 
+const maxItemsPerCategory = 25;
+
 const dateFormatter = new Intl.DateTimeFormat('ja-JP', {
     year: 'numeric',
     month: 'long',
@@ -29,6 +31,12 @@ function createDescription(body: string | undefined, title: string, date: Date, 
         : plainText;
 }
 
+function latestItems<T extends {pubDate: Date}>(items: T[]): T[] {
+    return [...items]
+        .sort((a, b) => b.pubDate.valueOf() - a.pubDate.valueOf())
+        .slice(0, maxItemsPerCategory);
+}
+
 export const GET: APIRoute = async (context) => {
     const diaryEntries = await getCollection('diary');
     const featureEntries = await getCollection('feature');
@@ -52,7 +60,7 @@ export const GET: APIRoute = async (context) => {
         categories: ['特集'],
     }));
 
-    const items = [...diaryItems, ...featureItems].sort(
+    const items = [...latestItems(diaryItems), ...latestItems(featureItems)].sort(
         (a, b) => b.pubDate.valueOf() - a.pubDate.valueOf()
     );
 
