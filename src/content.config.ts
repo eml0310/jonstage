@@ -98,4 +98,13 @@ const share = defineCollection({
     }),
 });
 
-export const collections = {performances, diary, summerTeams, summerDiaries, feature, share};
+const faq = defineCollection({
+    loader: glob({pattern: '*.md', base: './contents/faq'}),
+    schema: z.object({
+        question: z.string().min(1),
+        category: z.enum(['入団・活動', '役職', '公演・劇団', '劇団員向け', 'ほかの劇団向け']),
+        order: z.number().int().positive(),
+    }),
+});
+
+export const collections = {performances, diary, summerTeams, summerDiaries, feature, share, faq};

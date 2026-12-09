@@ -23,13 +23,17 @@ const path = Astro.url.pathname;
                     <a class:list={["globalmenu-link", {active: path.startsWith("/diary/")}]}
                        href="/diary/">劇団員日記</a>
                 </li>
-                <li class="globalmenu-item">
+                <li class="globalmenu-item custom-media">
                     <a class:list={["globalmenu-link", {active: path.startsWith("/summer/")}]}
                        href="/summer/">夏季自主研究発表</a>
                 </li>
                 <li class="globalmenu-item">
                     <a class:list={["globalmenu-link g-1", {active: path.startsWith("/welcome/")}]}
                        href="/welcome/">新入生歓迎特集</a>
+                </li>
+                <li class="globalmenu-item">
+                    <a class:list={["globalmenu-link", {active: path.startsWith("/faq/")}]}
+                       href="/faq/">よくある質問</a>
                 </li>
                 <li class="globalmenu-item">
                     <a class:list={["globalmenu-link", {active: path.startsWith("/contact/")}]}
@@ -76,6 +80,7 @@ const path = Astro.url.pathname;
             <li class="mobilemenu-item"><a class="mobilemenu-link" href="/diary/">劇団員日記</a></li>
             <li class="mobilemenu-item"><a class="mobilemenu-link" href="/summer/">夏季自主研究発表</a></li>
             <li class="mobilemenu-item"><a class="mobilemenu-link" href="/welcome/">新入生歓迎特集</a></li>
+            <li class="mobilemenu-item"><a class="mobilemenu-link" href="/faq/">よくある質問</a></li>
             <li class="mobilemenu-item"><a class="mobilemenu-link" href="/contact/">お問い合わせ</a></li>
         </ul>
         <hr class="divider mt-3">
@@ -143,3 +148,14 @@ const path = Astro.url.pathname;
         </template>
     </div>
 </dialog>
+<style>
+    .custom-media {
+        display: none;
+    }
+
+    @media screen and (min-width: 820px) {
+        .custom-media {
+            display: flex;
+        }
+    }
+</style>
