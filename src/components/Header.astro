@@ -124,8 +124,6 @@ const path = Astro.url.pathname;
                 <h3>該当する情報が見つかりませんでした</h3>
                 <p>次の方法をお試しください。</p>
                 <ul class="list">
-                    <li>現在はα版のため、2文字までの検索が可能です。</li>
-                    <li>2文字以上のキーワード検索はできません。</li>
                     <li>キーワードの表記を変える(例:「申込」→「申請」)</li>
                     <li>キーワードの数を減らす</li>
                 </ul>
@@ -152,7 +150,7 @@ const path = Astro.url.pathname;
             display: flex;
         }
     }
-    .search-dialog-result-more {
+    :global(.search-dialog-result-more) {
         font-size: 1rem;
         min-width: 5rem;
         min-height: 2.25rem;
