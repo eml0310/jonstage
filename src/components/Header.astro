@@ -117,13 +117,7 @@ const path = Astro.url.pathname;
         </div>
     </form>
     <div class="search-dialog-body">
-        <div id="search-dialog-result-default" class="banner banner-error mb-3">
-            <i class="banner-icon aif-error"></i>
-            <span class="banner-title">2文字までの検索のみ動作します</span>
-            <div class="banner-body">
-                <time class="banner-date">2026年11月2日</time>
-                <span class="banner-description">サイト内検索はアルファ版です。特定のパターンのキーワードを入力するとブラウザが停止する場合があります。2026年中に完全対応する予定です。対応までしばらくお待ち下さい。</span>
-            </div>
+        <div id="search-dialog-result-default" class="mb-3">
         </div>
         <template id="search-dialog-result-empty">
             <div class="search-dialog-result-empty">
@@ -157,5 +151,26 @@ const path = Astro.url.pathname;
         .custom-media {
             display: flex;
         }
+    }
+    .search-dialog-result-more {
+        font-size: 1rem;
+        min-width: 5rem;
+        min-height: 2.25rem;
+        border-radius: 8px;
+        padding: .125rem .75rem;
+        color: #0017c1;
+        border: 1px solid #0017C1;
+        background-color: #fff;
+        position: relative;
+        cursor: pointer;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: fit-content;
+        max-width: 100%;
+        text-underline-offset: .1875rem;
+        font-weight: 700;
+        line-height: 1;
+        letter-spacing: .02rem;
     }
 </style>
