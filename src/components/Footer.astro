@@ -1,4 +1,5 @@
 ---
+import {Image} from 'astro:assets';
 import pkg from '../../package.json';
 const rawRepoUrl = typeof pkg.repository === 'string' ? pkg.repository : pkg.repository?.url;
 const repoUrl = rawRepoUrl
@@ -9,6 +10,9 @@ import Logo from '../assets/logo.svg';
 import FeedIcon from "../assets/feed-icon.svg"
 import Xlogo from '../assets/x-logo.svg';
 import Instagram from '../assets/instagram.svg';
+
+// Import images
+import whisper from '../assets/yoroduwemaki.avif';
 
 // Build time
 const buildDate = new Date();
@@ -24,8 +28,7 @@ const isDev = import.meta.env.DEV;
         <div class="c-logo">
             <div class="c-grid">
                 <div class="hstack align-items-center g-2">
-                    <Logo width={48} height={48}/>
-                    <p class="h2">劇団万絵巻</p>
+                    <Image src={whisper} alt="劇団万絵巻" width="160" height="52" />
                 </div>
                 <div class="hstack align-items-center g-4 mr-0 ml-auto mr-sm-0 ml-sm-0">
                     <a class="d-flex" href="https://x.com/Yoroduwemaki" rel="external" aria-label="X (旧:Twitter)">
